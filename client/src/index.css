@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Orbitron', sans-serif;
+  --font-sans: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  /* Cyberpunk Palette */
+  --background: 240 10% 4%;     /* Very dark blue/black */
+  --foreground: 180 100% 90%;   /* Cyan-ish white */
+  
+  --primary: 320 100% 55%;      /* Neon Pink */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 190 100% 50%;    /* Neon Cyan */
+  --secondary-foreground: 240 10% 4%;
+
+  --muted: 240 20% 15%;
+  --muted-foreground: 180 20% 60%;
+
+  --accent: 280 100% 60%;       /* Neon Purple */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 100% 60%;    /* Neon Red */
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 240 30% 20%;
+  --input: 240 30% 15%;
+  --ring: 320 100% 55%;
+
+  --card: 240 20% 8%;
+  --card-foreground: 180 100% 90%;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-foreground antialiased selection:bg-primary selection:text-white overflow-hidden;
+    font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.15) 0%, transparent 50%),
+      linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400;
+  }
+}
+
+/* Custom Scrollbar for "Hacker" feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* CRT/Scanline Effect Overlay */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-xl;
+}
+
+.neon-border {
+  box-shadow: 0 0 10px -2px theme('colors.primary.DEFAULT'),
+              0 0 5px -2px theme('colors.primary.DEFAULT');
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 10px theme('colors.cyan.500');
+}
